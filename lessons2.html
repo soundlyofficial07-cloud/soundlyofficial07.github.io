@@ -161,9 +161,7 @@
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.35;
     }
     .lesson-type {
       font-size: 0.75rem;
@@ -238,6 +236,13 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+    .video-description {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.6;
+      max-width: 680px;
+      margin: -8px 0 24px;
     }
     .video-meta .dot { width: 3px; height: 3px; background: var(--gray); border-radius: 50%; }
 
@@ -379,8 +384,8 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" aria-label="Lesson list">
       <div class="sidebar-header">
-        <div class="unit-badge">♪ Unit 1</div>
-        <h2>Piano Basics</h2>
+        <div class="unit-badge">♪ Units 1–2</div>
+        <h2>Piano Basics &amp; Minuet in G</h2>
         <p>Learn to play piano by touch, sound, and feel.</p>
       </div>
 
@@ -410,16 +415,36 @@
 
   <script>
     const lessons = [
-      { id: 1, title: "Lesson 1", shortTitle: "Lesson 1", youtubeId: "tzjcmi5oY50" },
-      { id: 2, title: "Lesson 2", shortTitle: "Lesson 2", youtubeId: "h9nsleigwfM" },
-      { id: 3, title: "Lesson 3", shortTitle: "Lesson 3", youtubeId: "PZfYrIBslgo" },
-      { id: 4, title: "Lesson 4", shortTitle: "Lesson 4", youtubeId: "kIoeaQUVgvw" },
-      { id: 5, title: "Lesson 5", shortTitle: "Lesson 5", youtubeId: "JLUcTBVM0pI" },
-      { id: 6, title: "Lesson 6", shortTitle: "Lesson 6", youtubeId: "U313fiLlDF4" },
-      { id: 7, title: "Lesson 7", shortTitle: "Lesson 7", youtubeId: "rzwGRihfuZI" },
-      { id: 8, title: "Lesson 8", shortTitle: "Lesson 8", youtubeId: "m6aMnRn5FAE" },
-      { id: 9, title: "Lesson 9", shortTitle: "Lesson 9", youtubeId: "2DYJSFugIH4" },
-      { id: 10, title: "Lesson 10", shortTitle: "Lesson 10", youtubeId: "mKrzMOUxorE" }
+      { id: 1, title: "Lesson 1: The Tactile Map", shortTitle: "The Tactile Map", unit: "Unit 1 · Piano Basics",
+        description: "Set up your posture and hand shape, explore the keyboard by touch using the groups of raised black keys, learn finger numbers, and find Middle C with your Braille sticker.",
+        youtubeId: "tzjcmi5oY50" },
+      { id: 2, title: "Lesson 2: Parking Your Fingers & The Walking Beat", shortTitle: "Parking Your Fingers & The Walking Beat", unit: "Unit 1 · Piano Basics",
+        description: "Park all five right-hand fingers on C, D, E, F and G, step up and down one finger at a time, and learn walking notes (one beat) and holding notes (two beats).",
+        youtubeId: "h9nsleigwfM" },
+      { id: 3, title: "Lesson 3: Ode to Joy: The Secret Recipe", shortTitle: "Ode to Joy: The Secret Recipe", unit: "Unit 1 · Piano Basics",
+        description: "Start Beethoven's Ode to Joy and learn the first phrase, mixing walking notes with a new rhythm: a long dotted note followed by quick running notes.",
+        youtubeId: "PZfYrIBslgo" },
+      { id: 4, title: "Lesson 4: Ode to Joy: Finishing the Story", shortTitle: "Ode to Joy: Finishing the Story", unit: "Unit 1 · Piano Basics",
+        description: "Learn the second phrase of Ode to Joy with its new ending, plus the bouncy bridge, so you know the whole right-hand melody.",
+        youtubeId: "kIoeaQUVgvw" },
+      { id: 5, title: "Lesson 5: Ode to Joy: The Grand Finale", shortTitle: "Ode to Joy: The Grand Finale", unit: "Unit 1 · Piano Basics",
+        description: "Learn the final phrase, add a simple left hand on C and G, and play all of Ode to Joy from start to finish with both hands.",
+        youtubeId: "JLUcTBVM0pI" },
+      { id: 6, title: "Lesson 6: Minuet in G: The Dance Beat", shortTitle: "Minuet in G: The Dance Beat", unit: "Unit 2 · Minuet in G",
+        description: "Begin the intermediate level with the Minuet in G. Feel the ONE-two-three dance beat, move to a new home base on G, and play the first two measures.",
+        youtubeId: "U313fiLlDF4" },
+      { id: 7, title: "Lesson 7: Minuet in G: Climbing & Jumping", shortTitle: "Minuet in G: Climbing & Jumping", unit: "Unit 2 · Minuet in G",
+        description: "Play your first raised key, F-sharp, glide your hand up the keyboard, and practice the home run jump back to G to finish measures 3 and 4.",
+        youtubeId: "rzwGRihfuZI" },
+      { id: 8, title: "Lesson 8: Minuet in G: Down the Staircase", shortTitle: "Minuet in G: Down the Staircase", unit: "Unit 2 · Minuet in G",
+        description: "Run down the staircase in measures 5 and 6, learn to cross your finger over your thumb, and finish the first half with a three-beat Velcro Holding Note.",
+        youtubeId: "m6aMnRn5FAE" },
+      { id: 9, title: "Lesson 9: Minuet in G: Copycat with a Twist & The Left Hand", shortTitle: "Minuet in G: Copycat with a Twist & The Left Hand", unit: "Unit 2 · Minuet in G",
+        description: "Learn the second half, which copies the first with a new ending, then add a simple left hand that plays one long note per measure.",
+        youtubeId: "2DYJSFugIH4" },
+      { id: 10, title: "Lesson 10: Minuet in G: The Grand Ballroom", shortTitle: "Minuet in G: The Grand Ballroom", unit: "Unit 2 · Minuet in G",
+        description: "Put both hands together, use loud and soft to make the music dance, and perform the whole Minuet in G from start to finish.",
+        youtubeId: "mKrzMOUxorE" }
     ];
 
     let currentLesson = 0;
@@ -441,7 +466,7 @@
           <div class="lesson-icon">${completed.has(i) ? '✓' : i + 1}</div>
           <div class="lesson-meta">
             <div class="lesson-name">${l.shortTitle}</div>
-            <div class="lesson-type">Video · ~5 min</div>
+            <div class="lesson-type">Lesson ${l.id} · Video</div>
           </div>
           ${completed.has(i) ? '<span class="check-icon" aria-hidden="true">✓</span>' : ''}
         </button>
@@ -465,19 +490,21 @@
         <div class="breadcrumb">
           <a href="index.html">Soundly</a>
           <span aria-hidden="true">›</span>
-          <span>Piano Basics</span>
+          <span>${l.unit.split(' · ')[1]}</span>
           <span aria-hidden="true">›</span>
           <span>Lesson ${l.id}</span>
         </div>
 
         <h1 class="video-title">${l.title}</h1>
         <div class="video-meta">
-          <span>Unit 1</span>
+          <span>${l.unit.split(' · ')[0]}</span>
           <span class="dot" aria-hidden="true"></span>
           <span>Video lesson</span>
           <span class="dot" aria-hidden="true"></span>
           <span>~5 minutes</span>
         </div>
+
+        <p class="video-description">${l.description}</p>
 
         <div class="video-embed">
           <iframe
